@@ -18,6 +18,7 @@ public class UIManager : MonoBehaviour
     [SerializeField] Button hideAllButton;
     [SerializeField] Button resetButton;
     [SerializeField] Button labelsButton;
+    [SerializeField] Button labelsExitButton;
 
     [SerializeField] Image controlsPanel;
     [SerializeField] Image labelsPanel;
@@ -65,6 +66,7 @@ public class UIManager : MonoBehaviour
             { ActivateModels(true); });
         hideAllButton.GetComponent<Button>().onClick.AddListener(() =>
             { ActivateModels(false); });
+        labelsExitButton.GetComponent<Button>().onClick.AddListener(ClearLabelsPanel);
 
         controlsExitButton.GetComponent<Button>().onClick.AddListener(ResetModels);
         resetButton.GetComponent<Button>().onClick.AddListener(ResetModels);
@@ -100,8 +102,15 @@ public class UIManager : MonoBehaviour
                     if (button.name == clicked.name)
                     {
                         button.gameObject.SetActive(model.activeSelf);
-                        button.GetComponentInChildren<TextMeshProUGUI>().color = activecolour;
-                        panelListText.text = "";
+
+                        if (button.GetComponentInChildren<TextMeshProUGUI>().color ==
+                            inactivecolour)
+                        {
+                            button.GetComponentInChildren<TextMeshProUGUI>().color
+                                = activecolour;
+                        
+                            ClearLabelsPanel();
+                        }
                     }
                 }
 
@@ -123,10 +132,18 @@ public class UIManager : MonoBehaviour
 
         string[] labelList = labels[clicked.name.Split()[0]].Split("\t");
 
+        ClearLabelsPanel();
+        if (textcolour.r == activecolour.r)
+        {
+            int count = 0;
+            foreach (string label in labelList)
+                panelListText.text += string.Concat((++count).ToString(), ") ", label, "\n");
+        }
+    }
+
+    public void ClearLabelsPanel()
+    {
         panelListText.text = "";
-        int count = 0;
-        foreach (string label in labelList)
-            panelListText.text += string.Concat((++count).ToString(), ") ", label, "\n");
     }
 
     void ActivateModels(bool active)
@@ -145,6 +162,7 @@ public class UIManager : MonoBehaviour
         foreach (Button button in labelButtons)
         {
             button.gameObject.SetActive(active);
+            button.GetComponentInChildren<TextMeshProUGUI>().color = activecolour;
         }
     }
 
@@ -168,7 +186,7 @@ public class UIManager : MonoBehaviour
                 {
                     button.gameObject.SetActive(model.activeSelf);
                     button.GetComponentInChildren<TextMeshProUGUI>().color = activecolour;
-                    panelListText.text = "";
+                    ClearLabelsPanel();
                 }
             }
         }
