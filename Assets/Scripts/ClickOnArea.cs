@@ -8,27 +8,19 @@ using TMPro;
 
 public class ClickOnArea : MonoBehaviour
 {
-    [SerializeField] GameObject modelsParent;
-
-    void Start()
-    {
-        
-    }
+    [SerializeField] TextMeshProUGUI hitPointLocalSpacePosition;
 
     void Update()
     {
-        Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
-        bool isNotOverUI = !EventSystem.current.IsPointerOverGameObject();
-        if (isNotOverUI && Physics.Raycast(ray, out RaycastHit hit))
+        if (Input.GetMouseButton(0))
         {
-            Debug.Log((hit.textureCoord.x, hit.textureCoord.y));
-            foreach (Transform child in transform)
+            Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+            if (!EventSystem.current.IsPointerOverGameObject() &&
+                Physics.Raycast(ray, out RaycastHit hit))
             {
-                //Texture text2D =
-                //    child.gameObject.GetComponent<Renderer>().material.mainTexture;
+                hitPointLocalSpacePosition.text = "Coords: " +
+                    transform.InverseTransformPoint(hit.point).ToString();
             }
-            //Color32 pixelColour = mask.GetPixel((int) (hit.textureCoord.x * mask.width),
-            //    (int) (hit.textureCoord.y * mask.height));
         }
     }
 }

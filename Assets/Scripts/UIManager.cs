@@ -18,7 +18,6 @@ public class UIManager : MonoBehaviour
     [SerializeField] Button hideAllButton;
     [SerializeField] Button resetButton;
     [SerializeField] Button labelsButton;
-    [SerializeField] Button labelsExitButton;
 
     [SerializeField] Image controlsPanel;
     [SerializeField] Image labelsPanel;
@@ -66,7 +65,6 @@ public class UIManager : MonoBehaviour
             { ActivateModels(true); });
         hideAllButton.GetComponent<Button>().onClick.AddListener(() =>
             { ActivateModels(false); });
-        labelsExitButton.GetComponent<Button>().onClick.AddListener(ClearLabelsPanel);
 
         controlsExitButton.GetComponent<Button>().onClick.AddListener(ResetModels);
         resetButton.GetComponent<Button>().onClick.AddListener(ResetModels);
