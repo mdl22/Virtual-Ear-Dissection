@@ -106,6 +106,11 @@ public class UIManager : MonoBehaviour
                         {
                             button.GetComponentInChildren<TextMeshProUGUI>().color
                                 = activecolour;
+
+                            foreach (Transform child in model.transform) 
+                            {
+                                child.gameObject.SetActive(false);
+                            }
                         
                             ClearLabelsPanel();
                         }
@@ -125,6 +130,18 @@ public class UIManager : MonoBehaviour
         {
             button.GetComponentInChildren<TextMeshProUGUI>().color = activecolour;
         }
+
+        foreach (GameObject model in models)
+        {
+            if (clicked.name.Split()[0] == model.name)
+            {
+                foreach (Transform child in model.transform) 
+                {
+                    child.gameObject.SetActive(textcolour.r == activecolour.r);
+                }
+            }
+        }
+
         clicked.GetComponentInChildren<TextMeshProUGUI>().color =
             textcolour.r == activecolour.r ? inactivecolour : activecolour;
 
@@ -149,6 +166,11 @@ public class UIManager : MonoBehaviour
         foreach (GameObject model in models)
         {
             model.SetActive(model.name.Contains("Cut") ? false : active);
+
+            foreach (Transform child in model.transform) 
+            {
+                child.gameObject.SetActive(false);
+            }
         }
 
         foreach (Button button in modelButtons)
@@ -184,6 +206,11 @@ public class UIManager : MonoBehaviour
                 {
                     button.gameObject.SetActive(model.activeSelf);
                     button.GetComponentInChildren<TextMeshProUGUI>().color = activecolour;
+                    foreach (Transform child in model.transform) 
+                    {
+                        child.gameObject.SetActive(false);
+                    }
+
                     ClearLabelsPanel();
                 }
             }
