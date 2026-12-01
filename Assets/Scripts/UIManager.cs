@@ -107,11 +107,7 @@ public class UIManager : MonoBehaviour
                             button.GetComponentInChildren<TextMeshProUGUI>().color
                                 = activecolour;
 
-                            foreach (Transform child in model.transform) 
-                            {
-                                child.gameObject.SetActive(false);
-                            }
-                        
+                            ToggleLabels(model, false);
                             ClearLabelsPanel();
                         }
                     }
@@ -135,10 +131,7 @@ public class UIManager : MonoBehaviour
         {
             if (clicked.name.Split()[0] == model.name)
             {
-                foreach (Transform child in model.transform) 
-                {
-                    child.gameObject.SetActive(textcolour.r == activecolour.r);
-                }
+                ToggleLabels(model, textcolour.r == activecolour.r);
             }
         }
 
@@ -160,17 +153,13 @@ public class UIManager : MonoBehaviour
     {
         panelListText.text = "";
     }
-
     void ActivateModels(bool active)
     {
         foreach (GameObject model in models)
         {
             model.SetActive(model.name.Contains("Cut") ? false : active);
 
-            foreach (Transform child in model.transform) 
-            {
-                child.gameObject.SetActive(false);
-            }
+            ToggleLabels(model, false);
         }
 
         foreach (Button button in modelButtons)
@@ -185,6 +174,15 @@ public class UIManager : MonoBehaviour
             button.GetComponentInChildren<TextMeshProUGUI>().color = activecolour;
         }
     }
+
+    void ToggleLabels(GameObject model, bool active)
+    {
+        foreach (Transform child in model.transform) 
+        {
+            child.gameObject.SetActive(active);
+        }
+    }
+
 
     public void ClosePanels(bool active)
     {
