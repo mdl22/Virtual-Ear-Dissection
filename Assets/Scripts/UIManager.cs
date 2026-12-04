@@ -22,6 +22,8 @@ public class UIManager : MonoBehaviour
     [SerializeField] Image controlsPanel;
     [SerializeField] Image labelsPanel;
 
+    [SerializeField] Slider transparencySlider;
+
     [SerializeField] TextAsset labelTable;
 
     [SerializeField] TextMeshProUGUI panelListText;
@@ -81,6 +83,35 @@ public class UIManager : MonoBehaviour
             {
                 labels.Add(line.Split(":")[0], line.Split(":")[1]);
             }
+        }
+    }
+
+    void ActivateModels(bool active)
+    {
+        foreach (GameObject model in models)
+        {
+            model.SetActive(model.name.Contains("Cut") ? false : active);
+
+            if (model.name.Contains("Bone"))
+            {
+                Color alpha = model.GetComponent<Renderer>().material.color;
+                alpha.a = 1.0f;//transparencySlider.value;
+                model.GetComponent<Renderer>().material.color = alpha;
+            }
+
+            ToggleLabels(model, false);
+        }
+
+        foreach (Button button in modelButtons)
+        {
+            button.GetComponentInChildren<TextMeshProUGUI>().color =
+                !active || button.name.Contains("Cut") ? inactivecolour : activecolour;
+        }
+
+        foreach (Button button in labelButtons)
+        {
+            button.gameObject.SetActive(active);
+            button.GetComponentInChildren<TextMeshProUGUI>().color = activecolour;
         }
     }
 
@@ -153,27 +184,6 @@ public class UIManager : MonoBehaviour
     {
         panelListText.text = "";
     }
-    void ActivateModels(bool active)
-    {
-        foreach (GameObject model in models)
-        {
-            model.SetActive(model.name.Contains("Cut") ? false : active);
-
-            ToggleLabels(model, false);
-        }
-
-        foreach (Button button in modelButtons)
-        {
-            button.GetComponentInChildren<TextMeshProUGUI>().color =
-                !active || button.name.Contains("Cut") ? inactivecolour : activecolour;
-        }
-
-        foreach (Button button in labelButtons)
-        {
-            button.gameObject.SetActive(active);
-            button.GetComponentInChildren<TextMeshProUGUI>().color = activecolour;
-        }
-    }
 
     void ToggleLabels(GameObject model, bool active)
     {
@@ -182,7 +192,6 @@ public class UIManager : MonoBehaviour
             child.gameObject.SetActive(active);
         }
     }
-
 
     public void ClosePanels(bool active)
     {
